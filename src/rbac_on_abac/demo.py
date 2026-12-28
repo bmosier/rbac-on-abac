@@ -35,9 +35,7 @@ def run_demo(out: TextIO | None = None) -> tuple[SyncReport, SyncReport]:
     _banner(stream, "1. Compiled Entra ID Dynamic Membership Rules (3,072-char Validated)")
     for role in manifest.roles:
         expr = compile_entra_dynamic_rule(role.abac_rule)
-        stream.write(
-            f"  {role.name:18s} ({len(expr):3d}/{ENTRA_MAX_RULE_LENGTH} chars): {expr}\n"
-        )
+        stream.write(f"  {role.name:18s} ({len(expr):3d}/{ENTRA_MAX_RULE_LENGTH} chars): {expr}\n")
 
     # 2. Seed synthetic directory users & realistic pre-existing access drift
     users = [

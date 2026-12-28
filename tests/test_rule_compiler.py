@@ -24,7 +24,7 @@ class TestRuleCompiler(unittest.TestCase):
         expr = compile_entra_dynamic_rule(rule)
         self.assertEqual(
             expr,
-            '(user.accountEnabled -eq true) and (user.employeeId -ne null) and '
+            "(user.accountEnabled -eq true) and (user.employeeId -ne null) and "
             '(user.department -in ["Platform Engineering", "Data Services"]) and '
             '(user.country -eq "US")',
         )

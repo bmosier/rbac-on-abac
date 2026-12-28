@@ -53,9 +53,7 @@ class InMemoryDirectory:
 
     def get_role_members(self, role_object_id: str) -> set[str]:
         role = self._role_by_id[role_object_id]
-        return {
-            uid for uid, user in self.users.items() if evaluate_abac_rule(user, role.abac_rule)
-        }
+        return {uid for uid, user in self.users.items() if evaluate_abac_rule(user, role.abac_rule)}
 
     def get_target_members(self, target: TargetEntitlement) -> set[str]:
         return set(self.target_memberships.get(target.object_id, set()))
