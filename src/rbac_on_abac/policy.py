@@ -10,9 +10,7 @@ from rbac_on_abac.models import (
     AbacRule,
     PolicyManifest,
     RolePolicy,
-    SyncMode,
     TargetEntitlement,
-    TargetKind,
 )
 
 VALID_TARGET_KINDS: frozenset[str] = frozenset(

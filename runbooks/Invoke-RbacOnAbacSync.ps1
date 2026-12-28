@@ -47,7 +47,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-function Connect-DirectoryServices {
+function Connect-DirectoryService {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory = $true)]
@@ -237,6 +237,6 @@ if (-not $ApplyChanges) {
 }
 
 $manifest = Get-Content -LiteralPath $PolicyPath -Raw | ConvertFrom-Json
-Connect-DirectoryServices -Organization $ExchangeOrganization
+Connect-DirectoryService -Organization $ExchangeOrganization
 $userIndex = Get-DirectoryUserIndex
 Invoke-RbacReconciliation -Manifest $manifest -UserIndex $userIndex -Apply:$ApplyChanges -IncludeUnmanagedReport:$ReportUnmanagedAssignments

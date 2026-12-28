@@ -18,6 +18,9 @@ param exchangeOrganization string = 'contoso.onmicrosoft.com'
 @maxValue(24)
 param syncIntervalHours int = 4
 
+@description('UTC base timestamp used to compute initial schedule start time.')
+param baseTime string = utcNow('u')
+
 var suffix = '${workloadName}-${environment}-${location}'
 
 resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
@@ -93,7 +96,7 @@ resource syncSchedule 'Microsoft.Automation/automationAccounts/schedules@2023-11
     description: 'Recurring RBAC-on-ABAC entitlement synchronization schedule.'
     frequency: 'Hour'
     interval: syncIntervalHours
-    startTime: dateTimeAdd(utcNow('u'), 'PT1H')
+    startTime: dateTimeAdd(baseTime, 'PT1H')
     timeZone: 'UTC'
   }
 }
