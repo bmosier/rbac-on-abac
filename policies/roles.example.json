@@ -1,0 +1,159 @@
+{
+  "version": "1.0",
+  "tenantDomain": "contoso.com",
+  "roles": [
+    {
+      "name": "DSG_Base",
+      "roleObjectId": "10000000-0000-4000-8000-000000000001",
+      "description": "Birthright baseline entitlements for all active employees with an HRIS EmployeeId.",
+      "abacRule": {
+        "requireEnabled": true,
+        "requireEmployeeId": true
+      },
+      "targets": [
+        {
+          "name": "SG_SSO_Base_Apps",
+          "objectId": "20000000-0000-4000-8000-000000000001",
+          "kind": "security_group",
+          "syncMode": "strict"
+        },
+        {
+          "name": "SG_Expense_Portal",
+          "objectId": "20000000-0000-4000-8000-000000000002",
+          "kind": "security_group",
+          "syncMode": "additive"
+        }
+      ]
+    },
+    {
+      "name": "DSG_Engineering",
+      "roleObjectId": "10000000-0000-4000-8000-000000000002",
+      "description": "Engineering, Reliability, and Platform teams requiring observability and cloud tooling.",
+      "abacRule": {
+        "requireEnabled": true,
+        "requireEmployeeId": true,
+        "departments": [
+          "Platform Engineering",
+          "Reliability Engineering",
+          "Software Engineering",
+          "Data Services"
+        ]
+      },
+      "targets": [
+        {
+          "name": "SG_Observability_APM",
+          "objectId": "20000000-0000-4000-8000-000000000010",
+          "kind": "security_group",
+          "syncMode": "strict"
+        },
+        {
+          "name": "SG_Product_Analytics",
+          "objectId": "20000000-0000-4000-8000-000000000011",
+          "kind": "security_group",
+          "syncMode": "additive"
+        }
+      ]
+    },
+    {
+      "name": "DSG_DataServices",
+      "roleObjectId": "10000000-0000-4000-8000-000000000003",
+      "description": "Data engineering and analytics specialists.",
+      "abacRule": {
+        "requireEnabled": true,
+        "requireEmployeeId": true,
+        "departments": [
+          "Data Services"
+        ]
+      },
+      "targets": [
+        {
+          "name": "SG_Data_Warehouse",
+          "objectId": "20000000-0000-4000-8000-000000000020",
+          "kind": "security_group",
+          "syncMode": "strict"
+        },
+        {
+          "name": "SG_Product_Analytics",
+          "objectId": "20000000-0000-4000-8000-000000000011",
+          "kind": "security_group",
+          "syncMode": "additive"
+        }
+      ]
+    },
+    {
+      "name": "DSG_SDR_All",
+      "roleObjectId": "10000000-0000-4000-8000-000000000004",
+      "description": "Global Sales Development Representatives.",
+      "abacRule": {
+        "requireEnabled": true,
+        "requireEmployeeId": true,
+        "departments": [
+          "Sales Development"
+        ]
+      },
+      "targets": [
+        {
+          "name": "SG_CRM_Users",
+          "objectId": "20000000-0000-4000-8000-000000000030",
+          "kind": "mail_enabled_security_group",
+          "syncMode": "additive"
+        },
+        {
+          "name": "global-sdr@contoso.com",
+          "objectId": "30000000-0000-4000-8000-000000000001",
+          "kind": "distribution_list",
+          "syncMode": "additive"
+        }
+      ]
+    },
+    {
+      "name": "DSG_SDR_EMEA",
+      "roleObjectId": "10000000-0000-4000-8000-000000000005",
+      "description": "Regional EMEA Sales Development Representatives.",
+      "abacRule": {
+        "requireEnabled": true,
+        "requireEmployeeId": true,
+        "departments": [
+          "Sales Development"
+        ],
+        "countries": [
+          "SE",
+          "GB",
+          "DE"
+        ]
+      },
+      "targets": [
+        {
+          "name": "emea-sdr@contoso.com",
+          "objectId": "30000000-0000-4000-8000-000000000002",
+          "kind": "distribution_list",
+          "syncMode": "strict"
+        }
+      ]
+    },
+    {
+      "name": "DSG_SDR_AMER",
+      "roleObjectId": "10000000-0000-4000-8000-000000000006",
+      "description": "Regional Americas Sales Development Representatives.",
+      "abacRule": {
+        "requireEnabled": true,
+        "requireEmployeeId": true,
+        "departments": [
+          "Sales Development"
+        ],
+        "countries": [
+          "US",
+          "CA"
+        ]
+      },
+      "targets": [
+        {
+          "name": "amer-sdr@contoso.com",
+          "objectId": "30000000-0000-4000-8000-000000000003",
+          "kind": "distribution_list",
+          "syncMode": "strict"
+        }
+      ]
+    }
+  ]
+}
